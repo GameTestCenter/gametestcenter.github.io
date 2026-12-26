@@ -41,7 +41,7 @@
     history.replaceState(null, '', location.pathname + location.search);
     if (gate.open) gate.close();
     discard();
-    active?.button.focus({preventScroll:true});
+    active?.link.focus({preventScroll:true});
     active = null;
   }
   window.leaveTest = leave;
@@ -52,18 +52,16 @@
     const previous = active;
     active = games.get(location.hash.slice(1));
     if (!active) {
-      previous?.button.focus({preventScroll:true});
+      previous?.link.focus({preventScroll:true});
       return;
     }
     qs('#gameName').textContent = active.name;
     gate.showModal();
     input.focus();
   }
-  for (const article of document.querySelectorAll('[data-game]')) {
-    const id = article.dataset.game;
-    const button = article.querySelector('.join');
-    games.set(id, {id, button, name:article.querySelector('h2').textContent.trim()});
-    button.addEventListener('click', () => { location.hash = id; });
+  for (const link of document.querySelectorAll('#games tbody a[href^="#"]')) {
+    const id = link.hash.slice(1);
+    games.set(id, {id, link, name:link.textContent.trim()});
   }
   window.addEventListener('hashchange', route);
   window.addEventListener('pagehide', () => {
@@ -72,7 +70,6 @@
   });
   window.addEventListener('pageshow', event => { if (event.persisted) route(); });
   qs('#help').addEventListener('click', () => guide.showModal());
-  qs('.closeGuide').addEventListener('click', () => guide.close());
   for (const dialog of [gate, guide]) {
     const cancel = () => dialog === gate ? leave() : guide.close();
     dialog.querySelector('.dismiss').addEventListener('click', cancel);
