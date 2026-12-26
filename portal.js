@@ -12,6 +12,14 @@
   const gates = window.testGates = new Map();
   let active, running, attempt = 0;
 
+  // 游戏在独立的 iframe 里，右键菜单事件不会传到外层窗口。
+  // 只取消浏览器菜单，保留游戏的按下、长按和松开操作。
+  function preventMenu(event) {
+    if (event.pointerType === 'touch' && event.target === input) return;
+    event.preventDefault();
+  }
+  window.addEventListener('contextmenu', preventMenu, true);
+
   // 只有通过验证才请求相应的加密包。关闭对话框、后退或离开页面会取消本次启动。
   function report(message = '', error = false) {
     status.textContent = message;
@@ -148,6 +156,7 @@
       return;
     }
     clearTimeout(running.timer);
+    source.addEventListener('contextmenu', preventMenu, true);
     gate.close();
     input.value = '';
     document.body.classList.add('playing');
