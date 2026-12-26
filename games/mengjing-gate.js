@@ -1,1 +1,1 @@
-window.testGates.set("mengjing",{"id":"mengjing","rounds":600000,"salt":"at2R6JD6dCDvk5FSS65YAQ==","proof":"CjK+z6XgQB6Vjljx9BQTsKrLHNWonr2F9rshhdmwxDfgfnUN"});
+window.testGates.set("mengjing",{"id":"mengjing","rounds":600000,"salt":"xnCJgkMj8KxrzOtyyfFzsA==","proof":"zCYsZB86efHMms68I1V/WN3Q0jiqPsE56E3qO+ANnYrg96tx"});
