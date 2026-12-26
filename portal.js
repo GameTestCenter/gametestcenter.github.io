@@ -20,6 +20,23 @@
   }
   window.addEventListener('contextmenu', preventMenu, true);
 
+  // 《梦境》没有 R 键操作。游戏和外层窗口都可能获得焦点。
+  function guardRefresh(event) {
+    const r = event.code === 'KeyR' || event.key === 'r' || event.key === 'R';
+    const reload = event.key === 'F5' || event.code === 'F5' ||
+      (r && (event.ctrlKey || event.metaKey));
+    const unusedR = r && active?.id === 'mengjing' &&
+      !event.target?.isContentEditable && !event.target?.closest?.('input,textarea,select');
+    if (!reload && !unusedR) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
+  // 工具栏刷新等操作可能不会向网页发送按键，让浏览器询问是否离开。
+  function confirmUnload(event) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+
   // 只有通过验证才请求相应的加密包。关闭对话框、后退或离开页面会取消本次启动。
   function report(message = '', error = false) {
     status.textContent = message;
@@ -33,6 +50,8 @@
   }
   function discard() {
     attempt++;
+    window.removeEventListener('keydown', guardRefresh, true);
+    window.removeEventListener('beforeunload', confirmUnload);
     if (running) {
       clearTimeout(running.timer);
       running.frame.remove();
@@ -157,6 +176,9 @@
     }
     clearTimeout(running.timer);
     source.addEventListener('contextmenu', preventMenu, true);
+    source.addEventListener('keydown', guardRefresh, true);
+    window.addEventListener('keydown', guardRefresh, true);
+    window.addEventListener('beforeunload', confirmUnload);
     gate.close();
     input.value = '';
     document.body.classList.add('playing');
