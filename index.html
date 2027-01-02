@@ -6,9 +6,8 @@
   <meta name="robots" content="noindex,nofollow">
   <title>内测游戏列表</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script defer src="portal.js?v=4"></script>
-  <script defer src="games/mengjing-gate.js"></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script defer src="portal.js?v=5"></script>
 </head>
 <body>
   <main id="home">
@@ -26,7 +25,7 @@
       </thead>
       <tbody>
         <tr>
-          <th scope="row"><a href="#mengjing" aria-haspopup="dialog">梦境</a></th>
+          <th scope="row"><a href="games/nishuimihule.html">你睡迷糊了</a></th>
           <td>第一人称解谜</td>
           <td>电脑（键鼠）</td>
         </tr>
@@ -36,22 +35,10 @@
   </main>
   <dialog id="guide" aria-labelledby="tipsTitle">
     <h2 id="tipsTitle">内测须知</h2>
-    <p>请向邀请人领取对应游戏的内测码，每次进入都需要输入。请勿公开分享。</p>
-    <p>《梦境》需要电脑、键盘和鼠标。请使用支持 WebGL 2 的浏览器，开启硬件加速。游戏含惊吓情节。</p>
-    <p>按 Esc 暂停，选择「存好，回到封面」。下次用同一设备和浏览器进入，选择「接着睡」。清除站点数据会丢失存档。</p>
+    <p>点击游戏名即可开始。请用电脑上的新版 Edge 或 Chrome，开启硬件加速。首次加载约 33 MB。</p>
+    <p>用 WASD 移动，鼠标转头，左键或 E 键调查。按 Tab 查看任务，按 C 查看线索，按 H 获取提示。</p>
+    <p>按 Esc 打开设置，选择「回到封面」。进度自动保存在当前浏览器里，下次用同一台电脑和浏览器打开，选择「接着玩」。清除站点数据会丢失存档。</p>
     <div class="actions"><button type="button" class="dismiss">知道了</button></div>
-  </dialog>
-  <dialog id="gate" aria-labelledby="gateTitle">
-    <h2 id="gateTitle"><span id="gameName"></span></h2>
-    <form autocomplete="off" novalidate>
-      <label for="code">请输入游戏内测码</label>
-      <input type="text" id="code" placeholder="XXXX-XXXX-XXXX-XXXX" spellcheck="false" autocomplete="off" autocapitalize="characters" maxlength="64" aria-describedby="status" autofocus required>
-      <p id="status" role="status" aria-live="polite"></p>
-      <div class="actions">
-        <button type="button" class="dismiss">取消</button>
-        <button type="submit"><span>验证并进入</span></button>
-      </div>
-    </form>
   </dialog>
 </body>
 </html>
